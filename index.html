@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANNADATA 2050 | Smart Farming Intelligence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#f2f8ef;--panel:#fff;--panel2:#e8f2e4;--text:#10261a;--muted:#5a7464;--border:rgba(20,80,40,.14);--green:#1c9a52;--accent:#5f9d12;--danger:#d64545;--amber:#c98a00;--shadow:0 8px 30px rgba(20,60,30,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07140f;--panel:#10251b;--panel2:#17301f;--text:#effff3;--muted:#9bb6a2;--border:rgba(150,255,180,.14);--green:#53e68b;--accent:#c2f970;--danger:#ff817c;--amber:#ffc857;--shadow:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07140f;--panel:#10251b;--panel2:#17301f;--text:#effff3;--muted:#9bb6a2;--border:rgba(150,255,180,.14);--green:#53e68b;--accent:#c2f970;--danger:#ff817c;--amber:#ffc857;--shadow:0 8px 30px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;background:#0a2016;color:#cfe8d6;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 20px;display:flex;flex-direction:column;z-index:20}
+.logo{font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.5px;color:#fff}.logo span{color:#53e68b}
+.logo small{display:block;font:500 9px 'DM Sans';letter-spacing:3px;color:#8fb09a;margin-top:4px}
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:3px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#a9c6b2;padding:11px 13px;border-radius:11px;text-align:left;font-weight:500;transition:.2s}
+.nav button .i{font-size:18px;width:24px;text-align:center}
+.nav button:hover{background:rgba(83,230,139,.1);color:#fff}
+.nav button.active{background:rgba(83,230,139,.16);color:#53e68b;box-shadow:inset 3px 0 #53e68b}
+.side-bottom{margin-top:auto;font-size:11px;color:#6f9480;line-height:1.7}
+main{margin-left:250px;padding:calc(26px + env(safe-area-inset-top,0px)) 4% 60px;max-width:1250px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.topbar small{color:var(--muted)}.topbar h2{margin:0;font:700 24px 'Space Grotesk',sans-serif}
+.top-r{display:flex;gap:8px;align-items:center}
+.pill{background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid var(--border);color:var(--green);padding:8px 13px;border-radius:30px;font-size:12px;font-weight:600;white-space:nowrap}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:16px}
+.page{display:none;animation:fade .35s}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:38px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(194,249,112,.35),transparent 45%),linear-gradient(120deg,#0f3d25,#1a7a45 60%,#2c9a52);box-shadow:var(--shadow)}
+.hero:after{content:"🌾";position:absolute;right:5%;bottom:-30px;font-size:170px;opacity:.16;transform:rotate(-12deg)}
+.hero .eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:700;color:#d6f78f}
+.hero h1{font:700 clamp(28px,4.5vw,46px)/1.1 'Space Grotesk',sans-serif;margin:12px 0}
+.hero p{max-width:540px;color:#dff6e5}
+.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--green);color:#06220f;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.sec{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.sm{padding:7px 12px;font-size:12px}.btn.light{background:#fff;color:#0f3d25}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.card+.card{margin-top:16px}.grid .card+.card{margin-top:0}
+.metric .ic{font-size:24px}.metric small{display:block;color:var(--muted)}
+.metric .v{font:700 27px 'Space Grotesk',sans-serif;margin-top:4px}
+.metric .t{font-size:11px;color:var(--green)}
+.sec-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}
+.sec-title h3,.card h3{font:600 18px 'Space Grotesk',sans-serif;margin:0}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.quick{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:left;color:var(--text);transition:.2s}
+.quick:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shadow)}
+.quick b{display:block;margin:8px 0 3px}.quick small{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+h2.ph{font:700 28px 'Space Grotesk',sans-serif;margin:0 0 6px}.pi{color:var(--muted);margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:14px 0 6px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}
+textarea{min-height:100px;resize:vertical}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.result{background:color-mix(in srgb,var(--green) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--green) 28%,transparent);border-radius:16px;padding:18px;margin-top:16px;animation:fade .35s}
+.result h3{margin:0 0 8px}.big{font:700 30px 'Space Grotesk',sans-serif;color:var(--accent)}
+.muted{color:var(--muted)}.small{font-size:12px}
+.tag{display:inline-block;background:var(--panel2);color:var(--green);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.tag.bad{color:var(--danger)}.tag.warn{color:var(--amber)}
+.phbar{position:relative;height:14px;border-radius:10px;margin:26px 0 8px;background:linear-gradient(90deg,#e8543f,#f2b632 30%,#7cc242 50%,#2aa6a0 75%,#5b6fd6)}
+.phbar .ideal{position:absolute;top:-4px;bottom:-4px;border:2px solid var(--text);border-radius:8px}
+.phbar .mk{position:absolute;top:-9px;width:4px;height:32px;background:var(--text);border-radius:3px;transform:translateX(-50%)}
+.phlab{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.bar{height:10px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--accent));border-radius:20px;transition:width .6s}
+.bar.cost span{background:linear-gradient(90deg,#e0a030,#e8543f)}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}.stat:last-child{border:0}
+.score{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:700 24px 'Space Grotesk';background:conic-gradient(var(--green) calc(var(--p)*1%),var(--panel2) 0)}
+.ring i{font-style:normal;width:64px;height:64px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border:0}.item small{display:block;color:var(--muted)}
+.item.done .nm{text-decoration:line-through;color:var(--muted)}
+.item input[type=checkbox]{width:18px;height:18px;margin-right:10px;vertical-align:middle;accent-color:var(--green)}
+.del{background:none;border:0;color:var(--danger);font-size:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:6px 13px;border-radius:20px;font-size:12px}
+.chip.on{background:var(--green);color:#06220f;border-color:var(--green);font-weight:700}
+.wbig{font:700 54px 'Space Grotesk',sans-serif;line-height:1}
+.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.fc div{background:var(--panel2);border-radius:14px;padding:12px;text-align:center;font-size:13px}.fc b{display:block;font-size:22px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#0f3d25;color:#fff;padding:11px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:50;font-size:13px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:44px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+.sidebar{top:auto;width:100%;height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.1)}
+.logo,.side-bottom{display:none}
+.nav{margin:0;flex-direction:row;overflow-x:auto;gap:2px}
+.nav button{flex:0 0 auto;width:auto;flex-direction:column;gap:2px;padding:7px 11px;font-size:10px;text-align:center}
+.nav button.active{box-shadow:none}
+main{margin:0;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 110px}
+.hero{padding:26px}.two,.three,.fg{grid-template-columns:1fr}.three{grid-template-columns:repeat(3,1fr)}
+.fc{grid-template-columns:repeat(2,1fr)}.pill{display:none}h2.ph{font-size:24px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">ANNADATA<span>2050</span><small>AGRICULTURAL INTELLIGENCE</small></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-bottom">Technology supporting farmers.<br>Not replacing them.</div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div><small id="today"></small><h2>Farm Intelligence</h2></div>
+  <div class="top-r"><span class="pill">● System online</span><button class="icon-btn" id="themeBtn" title="Toggle theme" onclick="toggleTheme()">☾</button></div>
+</header>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow">THE FUTURE OF FARMING STARTS HERE</div>
+    <h1>Grow Smarter.<br>Harvest Better.</h1>
+    <p>Check your soil, estimate your profit, plan your irrigation and track every activity – all in one simple place.</p>
+    <div class="row"><button class="btn light" onclick="go('soil')">Analyse my soil →</button><button class="btn sec" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="go('harvest')">Estimate profit</button></div>
+  </div>
+  <div class="grid">
+    <div class="card metric"><div class="ic">🌤️</div><small>Temperature</small><div class="v" id="dTemp">--°C</div><div class="t">From Weather page</div></div>
+    <div class="card metric"><div class="ic">🧪</div><small>Soil pH</small><div class="v" id="dPH">--</div><div class="t">From Soil Lab</div></div>
+    <div class="card metric"><div class="ic">💧</div><small>Soil moisture</small><div class="v" id="dMoist">--%</div><div class="t">From Soil Lab</div></div>
+    <div class="card metric"><div class="ic">📋</div><small>Pending tasks</small><div class="v" id="dTasks">0</div><div class="t" id="dNext">Nothing scheduled</div></div>
+  </div>
+  <div class="sec-title"><h3>Quick Access</h3><span class="tag">SMART TOOLS</span></div>
+  <div class="quick-grid" id="quick"></div>
+  <div class="card" style="margin-top:22px"><h3>🌍 Technology with a human touch</h3><p class="muted">ANNADATA 2050 supports your decisions with simple tools. Your data stays in your own browser – nothing is uploaded.</p></div>
+</section>
+
+<section class="page" id="weather">
+  <h2 class="ph">Weather Intelligence</h2><p class="pi">Current conditions and a 5-day forecast for your farm.</p>
+  <div class="card">
+    <label>Quick location</label>
+    <select id="preset" onchange="pickPreset()"><option value="">Choose a farming region…</option>
+      <option value="12.9716,77.5946">Bengaluru</option><option value="12.2958,76.6394">Mysuru</option><option value="18.5204,73.8567">Pune</option><option value="30.9010,75.8573">Ludhiana</option><option value="17.3850,78.4867">Hyderabad</option><option value="21.1458,79.0882">Nagpur</option><option value="26.8467,80.9462">Lucknow</option><option value="26.9124,75.7873">Jaipur</option></select>
+    <div class="two"><div><label>Latitude</label><input id="lat" type="number" step="any" placeholder="12.9716"></div><div><label>Longitude</label><input id="lon" type="number" step="any" placeholder="77.5946"></div></div>
+    <div class="row"><button class="btn" onclick="getWeather()">Get weather</button><button class="btn sec" onclick="useGPS()">📍 Use my location</button></div>
+    <p class="muted small" id="wMsg"></p>
+  </div>
+  <div id="wRes"></div>
+</section>
+
+<section class="page" id="soil">
+  <h2 class="ph">Smart Soil Lab</h2><p class="pi">Enter values from your soil test report for crop-specific guidance.</p>
+  <div class="card">
+    <div class="fg">
+      <div><label>Crop</label><select id="crop" onchange="fillCrop()"></select></div>
+      <div><label>Soil pH (3–10)</label><input id="ph" type="number" min="3" max="10" step=".1" placeholder="6.5"></div>
+      <div><label>Soil moisture (%)</label><input id="moist" type="number" min="0" max="100" placeholder="40"></div>
+      <div><label>Nitrogen (kg/ha)</label><input id="n" type="number" min="0" placeholder="Optional"></div>
+      <div><label>Phosphorus (kg/ha)</label><input id="p" type="number" min="0" placeholder="Optional"></div>
+      <div><label>Potassium (kg/ha)</label><input id="k" type="number" min="0" placeholder="Optional"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="analyseSoil()">Analyse my soil →</button><button class="btn sec" onclick="soilExample()">Try example values</button></div>
+  </div>
+  <div id="soilRes"></div>
+</section>
+
+<section class="page" id="harvest">
+  <h2 class="ph">Harvest &amp; Profit Predictor</h2><p class="pi">Estimate production, revenue, profit and break-even price.</p>
+  <div class="card">
+    <div class="fg">
+      <div><label>Crop</label><input id="hCrop" placeholder="Rice"></div>
+      <div><label>Land area (acres)</label><input id="area" type="number" min="0" step="any" placeholder="5"></div>
+      <div><label>Expected yield (quintals / acre)</label><input id="yld" type="number" min="0" step="any" placeholder="20"></div>
+      <div><label>Selling price (₹ / quintal)</label><input id="price" type="number" min="0" step="any" placeholder="2400"></div>
+      <div><label>Total farming cost (₹)</label><input id="cost" type="number" min="0" step="any" placeholder="25000"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="calcHarvest()">Calculate</button><button class="btn sec" onclick="harvestExample()">Try example</button></div>
+  </div>
+  <div id="hRes"></div>
+</section>
+
+<section class="page" id="water">
+  <h2 class="ph">Smart Irrigation Calculator</h2><p class="pi">Estimate how much water to pump for a chosen depth and method.</p>
+  <div class="card">
+    <div class="fg">
+      <div><label>Farm area</label><input id="wArea" type="number" min="0" step="any" placeholder="2"></div>
+      <div><label>Unit</label><select id="wUnit"><option value="4046.86">Acres</option><option value="10000">Hectares</option></select></div>
+      <div><label>Water depth (mm)</label><input id="wDepth" type="number" min="0" step="any" placeholder="10"></div>
+      <div><label>Irrigation method</label><select id="wEff"><option value="1">Ideal – 100% efficiency</option><option value=".5">Flood – about 50%</option><option value=".75">Sprinkler – about 75%</option><option value=".9">Drip – about 90%</option></select></div>
+    </div>
+    <div class="row"><button class="btn" onclick="calcWater()">Calculate water</button></div>
+  </div>
+  <div id="wtRes"></div>
+  <div class="card"><h3>💡 Good to know</h3><p class="muted">1 mm of water over 1 acre ≈ 4,047 litres. Real needs depend on crop, soil, weather and growth stage. This is an estimate, not a watering recommendation.</p></div>
+</section>
+
+<section class="page" id="planner">
+  <h2 class="ph">Farm Activity Planner</h2><p class="pi">Plan activities and never miss an important farm task.</p>
+  <div class="card">
+    <div class="fg">
+      <div><label>Activity</label><input id="tName" placeholder="Check irrigation system"></div>
+      <div><label>Date</label><input id="tDate" type="date"></div>
+      <div><label>Category</label><select id="tCat"><option>Watering</option><option>Soil testing</option><option>Planting</option><option>Fertiliser check</option><option>Harvesting</option><option>Other</option></select></div>
+    </div>
+    <div class="row"><button class="btn" onclick="addTask()">+ Add activity</button></div>
+  </div>
+  <div class="card">
+    <div class="sec-title" style="margin-top:0"><h3>Your activities</h3><span class="tag" id="tCount">0</span></div>
+    <div class="chips" id="tFilters"></div><div id="tList" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<section class="page" id="journal">
+  <h2 class="ph">Digital Farm Journal</h2><p class="pi">Record observations, field visits and crop progress.</p>
+  <div class="card">
+    <label>Entry title</label><input id="jTitle" placeholder="First week after planting">
+    <label>Observations</label><textarea id="jText" placeholder="Describe your field, crops, weather…"></textarea>
+    <div class="row"><button class="btn" onclick="saveJournal()">Save entry</button><button class="btn sec" onclick="exportJournal()">Export as text</button></div>
+  </div>
+  <div class="card"><h3>Previous entries</h3><input id="jSearch" placeholder="🔍 Search entries…" oninput="renderJournal()" style="margin-top:12px"><div id="jList"></div></div>
+</section>
+
+<section class="page" id="sensors">
+  <h2 class="ph">Farm Sensor Centre</h2><p class="pi">See how connected sensors could display live field conditions.</p>
+  <div class="result" style="margin-top:0"><b>DEMO MODE</b> – simulated readings, not real sensors.</div>
+  <div class="grid">
+    <div class="card metric"><div class="ic">💧</div><small>Soil moisture</small><div class="v" id="sM">--</div><div class="bar"><span id="bM"></span></div></div>
+    <div class="card metric"><div class="ic">🌡️</div><small>Soil temperature</small><div class="v" id="sT">--</div><div class="t">Simulated</div></div>
+    <div class="card metric"><div class="ic">🧪</div><small>Soil pH</small><div class="v" id="sP">--</div><div class="t">Simulated</div></div>
+    <div class="card metric"><div class="ic">☁️</div><small>Air humidity</small><div class="v" id="sH">--</div><div class="bar"><span id="bH"></span></div></div>
+  </div>
+  <div class="row" style="margin-top:0"><button class="btn" onclick="simSensors()">Refresh readings</button><button class="btn sec" id="autoBtn" onclick="toggleAuto()">▶ Auto-refresh</button></div>
+</section>
+
+<div class="footer">ANNADATA 2050 · Smart agriculture for every farmer<br>AI as an assistant. Farmers as the decision-makers.</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:0});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+
+const PAGES=[['home','⌂','Home','Overview'],['weather','☀','Weather','Forecasts and conditions for your farm.'],['soil','🧪','Soil Lab','Crop-specific soil guidance.'],['harvest','📈','Harvest','Profit and break-even estimates.'],['water','💧','Irrigation','Water volume calculator.'],['planner','▦','Planner','Organise farm activities.'],['journal','✎','Journal','Record your farming journey.'],['sensors','⌁','Sensors','Demo of live field data.']];
+$('nav').innerHTML=PAGES.map(p=>`<button data-p="${p[0]}" onclick="go('${p[0]}')"><span class="i">${p[1]}</span>${p[2]}</button>`).join('');
+$('quick').innerHTML=PAGES.slice(1).map(p=>`<button class="quick" onclick="go('${p[0]}')"><span style="font-size:24px">${p[1]}</span><b>${p[2]}</b><small>${p[3]}</small></button>`).join('');
+function show(id){if(!PAGES.some(p=>p[0]===id))id='home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===id));window.scrollTo({top:0,behavior:'smooth'})}
+function go(id){try{location.hash=id}catch(e){}show(id)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function toggleTheme(){const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark';$('themeBtn').textContent=dark?'☾':'☀';sv('ad_theme',r.dataset.theme)}
+(()=>{const t=ld('ad_theme',null);if(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'☀':'☾'}else if(matchMedia('(prefers-color-scheme:dark)').matches)$('themeBtn').textContent='☀'})();
+
+/* WEATHER */
+function pickPreset(){const v=$('preset').value;if(!v)return;const[a,b]=v.split(',');$('lat').value=a;$('lon').value=b;getWeather()}
+const wIcon=c=>c===0?'☀️':c<3?'⛅':c<49?'🌫️':c<70?'🌧️':c<80?'🌨️':c<90?'🌦️':'⛈️';
+function drawWeather(c,d,lat,lon,demo){
+  $('dTemp').textContent=c.temperature_2m+'°C';
+  $('wRes').innerHTML=`<div class="card" style="margin-top:16px">${demo?'<span class="tag warn">SAMPLE DATA</span> ':'<span class="tag">LIVE</span> '}<span class="muted small">📍 ${lat.toFixed(3)}, ${lon.toFixed(3)}</span>
+  <div class="wbig" style="margin:12px 0">${c.temperature_2m}°C</div>
+  <div class="three"><div><small class="muted">Humidity</small><h3>${c.relative_humidity_2m}%</h3></div><div><small class="muted">Wind</small><h3>${c.wind_speed_10m} km/h</h3></div><div><small class="muted">Rain now</small><h3>${c.precipitation} mm</h3></div></div>
+  <h3 style="margin-top:18px">5-day forecast</h3><div class="fc">${d.time.map((t,i)=>`<div>${new Date(t).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}<b>${wIcon(d.weather_code[i])}</b>${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°<br><span class="muted">☔ ${d.precipitation_probability_max[i]}%</span></div>`).join('')}</div>
+  ${d.precipitation_probability_max.some(x=>x>=60)?'<div class="result">☔ High rain chance coming up – consider delaying irrigation and spraying.</div>':''}</div>`;
+}
+async function getWeather(){
+  const lat=parseFloat($('lat').value),lon=parseFloat($('lon').value);
+  if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){$('wMsg').textContent='Please enter valid latitude and longitude, or pick a region above.';return}
+  $('wMsg').textContent='Fetching weather…';
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`);
+    if(!r.ok)throw 0;const d=await r.json();drawWeather(d.current,d.daily,lat,lon,false);$('wMsg').textContent='Weather updated.';
+  }catch(e){
+    $('wMsg').innerHTML='Live weather is unavailable here (no internet or blocked by the host). <a href="#weather" style="color:var(--green)" onclick="sampleWeather();return false">Show a sample forecast instead</a>';
+  }
+}
+function sampleWeather(){
+  const lat=parseFloat($('lat').value)||12.9716,lon=parseFloat($('lon').value)||77.5946,t=[];
+  for(let i=0;i<5;i++){const d=new Date();d.setDate(d.getDate()+i);t.push(d.toISOString().slice(0,10))}
+  drawWeather({temperature_2m:29,relative_humidity_2m:68,wind_speed_10m:11,precipitation:0},{time:t,weather_code:[1,2,61,3,0],temperature_2m_max:[31,30,27,29,32],temperature_2m_min:[21,21,20,20,22],precipitation_probability_max:[10,25,70,30,5]},lat,lon,true);
+}
+function useGPS(){
+  if(!navigator.geolocation){$('wMsg').textContent='Location is not supported here. Enter coordinates or pick a region.';return}
+  $('wMsg').textContent='Requesting location…';
+  navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(4);$('lon').value=p.coords.longitude.toFixed(4);getWeather()},()=>{$('wMsg').textContent='Location not available. Enter coordinates or pick a region.'});
+}
+
+/* SOIL */
+const CROPS={Rice:[5.5,7],Wheat:[6,7.5],Maize:[5.8,7],Ragi:[5,7.5],Groundnut:[5.5,7],Tomato:[6,7],Cotton:[5.8,8],Sugarcane:[6,7.5],Potato:[5,6.5],Chickpea:[6,8],Soybean:[6,7],Mustard:[6,7.5]};
+$('crop').innerHTML='<option value="">General (no crop)</option>'+Object.keys(CROPS).map(c=>`<option>${c}</option>`).join('');
+function fillCrop(){}
+function soilExample(){$('crop').value='Rice';$('ph').value=6.4;$('moist').value=45;$('n').value=300;$('p').value=18;$('k').value=150;analyseSoil()}
+const rate=(v,lo,hi)=>v<lo?['Low','bad',50]:v<=hi?['Medium','',100]:['High','warn',85];
+function analyseSoil(){
+  const ph=parseFloat($('ph').value),m=parseFloat($('moist').value),crop=$('crop').value;
+  if(!isFinite(ph)||!isFinite(m)||ph<3||ph>10||m<0||m>100){$('soilRes').innerHTML='<div class="result">Please enter pH between 3 and 10, and moisture between 0 and 100.</div>';return}
+  const [lo,hi]=CROPS[crop]||[6,7.5],sc=[],tips=[];
+  const phOk=ph>=lo&&ph<=hi;sc.push(phOk?100:Math.max(20,100-Math.abs(ph<lo?lo-ph:ph-hi)*30));
+  tips.push(phOk?`✅ pH ${ph} is inside the usual ${lo}–${hi} range${crop?' for '+crop:''}.`:ph<lo?`⚠️ pH is acidic for ${crop||'most crops'} (ideal ${lo}–${hi}). Ask a local agriculture office about liming.`:`⚠️ pH is alkaline for ${crop||'most crops'} (ideal ${lo}–${hi}). Organic matter or gypsum may help – check locally.`);
+  const mOk=m>=30&&m<=65;sc.push(mOk?100:m<30?Math.max(25,60-(30-m)*2):Math.max(30,80-(m-65)*2));
+  tips.push(mOk?'✅ Moisture is in a comfortable range (30–65%).':m<30?'💧 Moisture is low – consider irrigation depending on crop stage.':'🌊 Moisture is high – check drainage to avoid waterlogging.');
+  const nutr=[['Nitrogen','n',280,560],['Phosphorus','p',10,25],['Potassium','k',108,280]],rows=[];
+  nutr.forEach(([nm,id,a,b])=>{const v=$(id).value;if(v===''){rows.push(`<div class="stat"><span>${nm}</span><span class="muted">Not provided</span></div>`);return}
+    const[l,c,s]=rate(+v,a,b);sc.push(s);rows.push(`<div class="stat"><span>${nm} <span class="muted small">(${v} kg/ha)</span></span><span class="tag ${c}">${l}</span></div>`);
+    if(l==='Low')tips.push(`🌾 ${nm} is low – a fertiliser plan from your local expert can help.`);});
+  const score=Math.round(sc.reduce((a,b)=>a+b,0)/sc.length);
+  const pct=x=>Math.min(100,Math.max(0,(x-3)/7*100));
+  $('dPH').textContent=ph.toFixed(1);$('dMoist').textContent=m+'%';sv('ad_soil',{ph,m});
+  $('soilRes').innerHTML=`<div class="result"><div class="score"><div class="ring" style="--p:${score}"><i>${score}</i></div><div><h3>Soil health score</h3><span class="muted">${score>=80?'Excellent':score>=60?'Good – small improvements possible':'Needs attention'}</span></div></div>
+  <div class="phbar"><div class="ideal" style="left:${pct(lo)}%;width:${pct(hi)-pct(lo)}%"></div><div class="mk" style="left:${pct(ph)}%"></div></div>
+  <div class="phlab"><span>3 acidic</span><span>7 neutral</span><span>10 alkaline</span></div><p class="muted small">Outlined box = ideal range${crop?' for '+crop:''}</p>
+  ${rows.join('')}<h3 style="margin-top:14px">Guidance</h3>${tips.map(t=>`<p style="margin:6px 0">${t}</p>`).join('')}
+  <small class="muted">Nutrient bands use common Indian soil-test ratings. Educational guidance only – not a lab test or fertiliser prescription.</small></div>`;
+}
+
+/* HARVEST */
+function harvestExample(){$('hCrop').value='Rice';$('area').value=5;$('yld').value=20;$('price').value=2400;$('cost').value=125000;calcHarvest()}
+function calcHarvest(){
+  const a=+$('area').value,y=+$('yld').value,p=+$('price').value,c=+$('cost').value;
+  if(!$('area').value||!$('yld').value||!$('price').value||!$('cost').value||[a,y,p,c].some(v=>!isFinite(v)||v<0)||a===0||y===0){$('hRes').innerHTML='<div class="result">Please fill all fields with valid positive numbers.</div>';return}
+  const q=a*y,rev=q*p,pr=rev-c,roi=c?pr/c*100:0,be=c/q,mx=Math.max(rev,c);
+  const sc=[-.1,0,.1].map(f=>{const r=q*p*(1+f)-c;return `<div class="stat"><span>Price ${f>0?'+':''}${f*100}%</span><b style="color:${r<0?'var(--danger)':'var(--green)'}">${r<0?'-':''}${inr(Math.abs(r))}</b></div>`}).join('');
+  $('hRes').innerHTML=`<div class="result"><h3>📊 ${esc($('hCrop').value||'Harvest')} estimate</h3>
+  <div class="muted">${pr>=0?'Estimated profit':'Estimated loss'}</div><div class="big" style="color:${pr<0?'var(--danger)':'var(--accent)'}">${pr<0?'-':''}${inr(Math.abs(pr))}</div>
+  <p class="muted" style="margin:4px 0 12px">${(pr/a>=0?'':'-')+inr(Math.abs(pr/a))} per acre · ROI ${roi.toFixed(0)}%</p>
+  <small>Revenue ${inr(rev)}</small><div class="bar"><span style="width:${rev/mx*100}%"></span></div>
+  <small>Cost ${inr(c)}</small><div class="bar cost"><span style="width:${c/mx*100}%"></span></div>
+  <div class="stat"><span>Total production</span><b>${q.toLocaleString('en-IN')} quintals</b></div>
+  <div class="stat"><span>Break-even price</span><b>${inr(be)} / quintal</b></div>
+  <h3 style="margin-top:14px">What if the price changes?</h3>${sc}
+  <small class="muted">Based only on your inputs. Market prices, quality and transport can change results.</small></div>`;
+}
+
+/* WATER */
+function calcWater(){
+  const a=+$('wArea').value,d=+$('wDepth').value,u=+$('wUnit').value,e=+$('wEff').value;
+  if(!$('wArea').value||!$('wDepth').value||a<=0||d<0){$('wtRes').innerHTML='<div class="result">Enter a positive area and a non-negative depth.</div>';return}
+  const net=a*d*u,pump=net/e;
+  $('wtRes').innerHTML=`<div class="result"><h3>💧 Water to pump</h3><div class="big">${Math.round(pump).toLocaleString('en-IN')} L</div>
+  <p class="muted" style="margin:4px 0">≈ ${(pump/1000).toFixed(1)} kilolitres · ${(pump/1000).toFixed(1)} m³</p>
+  <div class="stat"><span>Water the crop receives</span><b>${Math.round(net).toLocaleString('en-IN')} L</b></div>
+  <div class="stat"><span>Lost to inefficiency</span><b>${Math.round(pump-net).toLocaleString('en-IN')} L</b></div>
+  <div class="stat"><span>Pump time at 5,000 L/hour</span><b>${(pump/5000).toFixed(1)} hours</b></div></div>`;
+}
+
+/* PLANNER */
+let tasks=ld('ad_tasks',[]),tf='all';
+const today=()=>new Date().toISOString().slice(0,10);
+$('tDate').value=today();
+function addTask(){const name=$('tName').value.trim(),date=$('tDate').value;if(!name||!date){toast('Enter an activity and a date');return}
+  tasks.push({id:Date.now(),name,date,cat:$('tCat').value,done:false});$('tName').value='';saveTasks();toast('Activity added')}
+function saveTasks(){sv('ad_tasks',tasks);renderTasks()}
+function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);saveTasks()}
+function delTask(id){tasks=tasks.filter(t=>t.id!==id);saveTasks()}
+function setTf(f){tf=f;renderTasks()}
+function renderTasks(){
+  tasks.sort((a,b)=>a.date.localeCompare(b.date));
+  $('tFilters').innerHTML=['all','pending','done','overdue'].map(f=>`<button class="chip ${tf===f?'on':''}" onclick="setTf('${f}')">${f[0].toUpperCase()+f.slice(1)}</button>`).join('');
+  const list=tasks.filter(t=>tf==='all'||(tf==='done'?t.done:tf==='pending'?!t.done:!t.done&&t.date<today()));
+  $('tList').innerHTML=list.length?list.map(t=>{const od=!t.done&&t.date<today(),td=!t.done&&t.date===today();
+    return `<div class="item ${t.done?'done':''}"><div><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><span class="nm">${esc(t.name)}</span><small>${esc(t.cat)} · ${esc(t.date)} ${od?'<span class="tag bad">OVERDUE</span>':td?'<span class="tag warn">TODAY</span>':''}</small></div><button class="del" onclick="delTask(${t.id})" aria-label="Delete">×</button></div>`}).join(''):'<p class="muted">Nothing here yet.</p>';
+  const pend=tasks.filter(t=>!t.done);$('tCount').textContent=tasks.length+' TASKS';$('dTasks').textContent=pend.length;
+  $('dNext').textContent=pend.length?'Next: '+pend[0].name.slice(0,22):'Nothing scheduled';
+}
+
+/* JOURNAL */
+let journal=ld('ad_journal',[]);
+function saveJournal(){const title=$('jTitle').value.trim(),body=$('jText').value.trim();if(!title||!body){toast('Add a title and your observations');return}
+  journal.unshift({title,body,date:new Date().toLocaleString()});sv('ad_journal',journal);$('jTitle').value='';$('jText').value='';renderJournal();toast('Entry saved')}
+function renderJournal(){const q=$('jSearch').value.toLowerCase();
+  const list=journal.map((j,i)=>({...j,i})).filter(j=>!q||(j.title+j.body).toLowerCase().includes(q));
+  $('jList').innerHTML=list.length?list.map(j=>`<div class="item"><div><b>${esc(j.title)}</b><small>${esc(j.date)}</small><p class="muted" style="margin:6px 0 0">${esc(j.body)}</p></div><button class="del" onclick="delJournal(${j.i})" aria-label="Delete">×</button></div>`).join(''):'<p class="muted">Your saved observations will appear here.</p>'}
+function delJournal(i){journal.splice(i,1);sv('ad_journal',journal);renderJournal()}
+function exportJournal(){if(!journal.length){toast('Journal is empty');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([journal.map(j=>`${j.title}\n${j.date}\n${j.body}\n\n----------------\n`).join('\n')],{type:'text/plain'}));a.download='ANNADATA_Farm_Journal.txt';a.click();URL.revokeObjectURL(a.href)}
+
+/* SENSORS (demo) */
+let auto=null;
+function simSensors(){const m=Math.round(25+Math.random()*50),t=Math.round(20+Math.random()*15),p=(5.5+Math.random()*2).toFixed(1),h=Math.round(40+Math.random()*45);
+  $('sM').textContent=m+'%';$('sT').textContent=t+'°C';$('sP').textContent=p;$('sH').textContent=h+'%';$('bM').style.width=m+'%';$('bH').style.width=h+'%'}
+function toggleAuto(){if(auto){clearInterval(auto);auto=null;$('autoBtn').textContent='▶ Auto-refresh'}else{auto=setInterval(simSensors,3000);$('autoBtn').textContent='⏸ Stop auto-refresh'}}
+
+/* INIT */
+renderTasks();renderJournal();simSensors();
+const s=ld('ad_soil',null);if(s){$('dPH').textContent=Number(s.ph).toFixed(1);$('dMoist').textContent=s.m+'%'}
+show(location.hash.slice(1)||'home');
+</script>
+</body>
+</html>
